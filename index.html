@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catarman Public Market Rental System</title>
+<meta name="claude:search" content="Showcase website for the Catarman Public Market Space Rental Monitoring System built with PHP and MySQL. Shows modules, a sample stall list with filters, a sample monthly collection report, setup steps and links to the GitHub repository. Hosted on GitHub Pages.">
+<style>
+:root{--bg:#f6f4ec;--card:#fff;--ink:#1d2b27;--mute:#5a6a64;--brand:#1f4d43;--accent:#e3a72f;--line:#e2ddcc;--onbrand:#fff;--ok:#2e7d32;--warn:#b26a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101815;--card:#18231f;--ink:#edf2ee;--mute:#a1b0a9;--brand:#6bbfa8;--accent:#f0be45;--line:#2a3a34;--onbrand:#0e1a16;--ok:#7bd37f;--warn:#f0be45}}
+:root[data-theme="dark"]{--bg:#101815;--card:#18231f;--ink:#edf2ee;--mute:#a1b0a9;--brand:#6bbfa8;--accent:#f0be45;--line:#2a3a34;--onbrand:#0e1a16;--ok:#7bd37f;--warn:#f0be45}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,serif}
+h1,h2,h3,nav,button,input,select,.tag,th,label{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--brand)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:21}
+.bar{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.logo{font:700 18px system-ui,sans-serif;color:var(--brand);text-decoration:none}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--ink);font-size:14px}
+#menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:8px}
+@media(max-width:720px){#menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);flex-direction:column;padding:12px 16px;border-bottom:1px solid var(--line)}nav.open{display:flex}}
+.hero{background:linear-gradient(135deg,#143a32,#1f4d43);color:#fff;text-align:center;padding:84px 20px;border-bottom:6px solid var(--accent)}
+.hero small{letter-spacing:.2em;text-transform:uppercase;color:#f3d889;font-family:system-ui,sans-serif}
+.hero h1{font-size:clamp(32px,7vw,56px);margin:8px 0}.hero p{max-width:600px;margin:0 auto 24px;opacity:.92}
+.btn{display:inline-block;background:var(--accent);color:#2a1f00;border:0;padding:11px 20px;border-radius:999px;font-weight:600;text-decoration:none;margin:4px;font-size:15px}
+.btn.alt{background:transparent;border:1px solid currentColor;color:inherit}
+section{max-width:1000px;margin:auto;padding:56px 16px}
+h2{font-size:30px;margin:0 0 6px}.sub{color:var(--mute);margin:0 0 24px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card b.big{display:block;font:700 26px system-ui,sans-serif;color:var(--brand)}
+.ic{font-size:28px}.tag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 10px;border:1px solid var(--line);color:var(--mute)}
+.tag.vacant{color:var(--ok);border-color:var(--ok)}.tag.occupied{color:var(--brand);border-color:var(--brand)}.tag.maintenance{color:var(--warn);border-color:var(--warn)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}
+input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px;margin-bottom:14px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.05em}tr:last-child td{border:0}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;padding:10px 0}.bars div{flex:1;background:var(--brand);border-radius:8px 8px 0 0;position:relative;min-height:4px}.bars div:last-child{background:var(--accent)}
+.bars span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font:12px system-ui,sans-serif;color:var(--mute)}
+ol.steps{padding-left:20px}ol.steps li{margin-bottom:8px}
+code{background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:14px}
+.note{font-size:13px;color:var(--mute)}
+footer{background:#143a32;color:#dfeee9;text-align:center;padding:28px 16px;font-size:14px}footer a{color:#f3d889}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><a class="logo" href="#top">🏪 Catarman Market</a><button id="menu" aria-label="Menu">☰ Menu</button>
+<nav id="nav"><a href="#about">About</a><a href="#modules">Modules</a><a href="#stalls">Stalls</a><a href="#report">Report</a><a href="#access">Access</a></nav></div></header>
+
+<div class="hero"><small>Public Market · Camiguin</small><h1>Space Rental Monitoring System</h1>
+<p>Manage stalls, vendors, leases and monthly payments for the Catarman Public Market in one place.</p>
+<a class="btn" href="#stalls">View stalls</a><a class="btn alt" href="#access">Open the system</a></div>
+
+<section id="about"><h2>About the project</h2><p class="sub">A web system that replaces paper records for market stall rentals.</p>
+<div class="grid">
+<div class="card"><b class="big">6</b>Sample stalls across 3 sections</div>
+<div class="card"><b class="big">PHP 8 + MySQL</b>Backend and database</div>
+<div class="card"><b class="big">Bootstrap 5</b>Responsive interface</div>
+<div class="card"><b class="big">Secure</b>Hashed passwords, CSRF tokens, prepared statements</div></div></section>
+
+<section id="modules"><h2>System modules</h2><p class="sub">What staff and administrators can do.</p>
+<div class="grid">
+<div class="card"><div class="ic">📊</div><h3>Dashboard</h3>Occupancy, collections this month, and the list of unpaid stalls.</div>
+<div class="card"><div class="ic">🏪</div><h3>Stalls</h3>Stall number, section, area, monthly rate and status.</div>
+<div class="card"><div class="ic">👥</div><h3>Vendors</h3>Vendor and business records with contact details.</div>
+<div class="card"><div class="ic">📄</div><h3>Leases</h3>Start and end a lease; the stall status updates itself.</div>
+<div class="card"><div class="ic">💵</div><h3>Payments</h3>Record monthly payments with a printable receipt.</div>
+<div class="card"><div class="ic">📈</div><h3>Reports</h3>Printable monthly paid and unpaid report.</div>
+<div class="card"><div class="ic">🔐</div><h3>Users</h3>Staff sign up, and an admin approves or rejects them.</div></div></section>
+
+<section id="stalls"><h2>Stalls</h2><p class="sub">Choose a section, then search by stall number.</p>
+<div class="tabs" id="tabs"></div><input id="q" type="search" placeholder="Search stall number…" aria-label="Search stalls">
+<div class="wrap"><table><thead><tr><th>Stall</th><th>Section</th><th>Area</th><th>Monthly rate</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">Stalls come from the project’s sample data. Status shown here is for demonstration.</p></section>
+
+<section id="report"><h2>Monthly collection</h2><p class="sub">Example of the dashboard chart (sample figures).</p>
+<div class="card"><div class="bars" id="bars"></div><div style="height:24px"></div></div></section>
+
+<section id="access"><h2>Access the system</h2><p class="sub">The live system needs PHP and MySQL, which GitHub Pages cannot run.</p>
+<div class="card"><h3>Live system</h3><p><a id="live" href="#access">Live link goes here</a> <span class="note">(replace with your hosted PHP link)</span></p>
+<p>Source code: <a href="https://github.com/Ark449/catarman-market">github.com/Ark449/catarman-market</a></p></div>
+<h3 style="margin-top:24px">Run it locally (XAMPP or Laragon)</h3>
+<ol class="steps"><li>Copy the project folder into <code>htdocs</code>.</li><li>Import <code>schema.sql</code> in phpMyAdmin.</li><li>Check the database settings in <code>config.php</code>.</li><li>Open <code>http://localhost/catarman-market/login.php</code>.</li><li>First login is created automatically. Change the password right away.</li></ol></section>
+
+<footer>Catarman Public Market Space Rental Monitoring System · Catarman, Camiguin, Philippines<br><a href="https://github.com/Ark449/catarman-market">View source on GitHub</a></footer>
+
+<script>
+const stalls=[["A-01","Wet Section (Fish & Meat)",6,1800,"occupied"],["A-02","Wet Section (Fish & Meat)",6,1800,"vacant"],["B-01","Dry Goods",4,1200,"occupied"],["B-02","Dry Goods",4,1200,"maintenance"],["C-01","Fruits & Vegetables",5,1500,"occupied"],["C-02","Fruits & Vegetables",5,1500,"vacant"]];
+const secs=["All",...new Set(stalls.map(s=>s[1]))];let sec="All";const $=s=>document.querySelector(s);
+$("#tabs").innerHTML=secs.map(s=>`<button class="${s==="All"?"on":""}" data-s="${s}">${s}</button>`).join("");
+function draw(){const q=$("#q").value.toLowerCase();
+$("#rows").innerHTML=stalls.filter(s=>(sec==="All"||s[1]===sec)&&s[0].toLowerCase().includes(q)).map(s=>`<tr><td><b>${s[0]}</b></td><td>${s[1]}</td><td>${s[2]} sqm</td><td>₱${s[3].toLocaleString()}.00</td><td><span class="tag ${s[4]}">${s[4]}</span></td></tr>`).join("")||'<tr><td colspan="5">No stalls found.</td></tr>'}
+$("#tabs").onclick=e=>{if(!e.target.dataset.s)return;sec=e.target.dataset.s;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b===e.target));draw()};
+$("#q").oninput=draw;draw();
+const m=[["Jul",4200],["Aug",4800],["Sep",5100],["Oct",4500],["Nov",5400],["Dec",3600]],mx=Math.max(...m.map(x=>x[1]));
+$("#bars").innerHTML=m.map(x=>`<div style="height:${x[1]/mx*100}%" title="₱${x[1].toLocaleString()}"><span>${x[0]}</span></div>`).join("");
+$("#menu").onclick=()=>$("#nav").classList.toggle("open");$("#nav").onclick=e=>{if(e.target.tagName==="A")$("#nav").classList.remove("open")};
+</script>
+</body>
+</html>
